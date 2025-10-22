@@ -1,0 +1,117 @@
+<header class="bg-bg-white dark:bg-bg-darkTertiary">
+    <div class="container ">
+        <div class="navbar">
+            <div class="hidden navbar-start lg:flex">
+                <x-frontend.theme />
+                <x-frontend.language />
+
+            </div>
+            <div class="navbar-start lg:navbar-center">
+                <a href="{{ route('frontend.home') }}" class="w-fit lg:mx-auto">
+                    <span class="hidden dark-mode-logo">
+                        <img src="{{ asset('frontend/images/logo-light.png') }}" alt="Logo">
+                    </span>
+                    <span class="light-mode-logo">
+                        <img src="{{ asset('frontend/images/logo.png') }}" alt="Logo">
+                    </span>
+                </a>
+            </div>
+
+            <div class="navbar-end">
+                <div class="flex items-center justify-center gap-3">
+
+                    <span class="hidden lg:flex">
+                        <x-frontend.search />
+                    </span>
+
+                    <a href="javaScript:void(0)" class="text-2xl">
+                        <i data-lucide="user-round"
+                            class="transition-all duration-300 ease-linear text-text-primary dark:text-text-white hover:text-text-accent dark:hover:text-text-accent"
+                            onclick="my_modal_1.showModal()"></i>
+                    </a>
+                    <a href="{{ route('frontend.whishlist') }}" class="relative text-2xl">
+                        <i data-lucide="heart"
+                            class="transition-all duration-300 ease-linear text-text-primary dark:text-text-white hover:text-text-accent dark:hover:text-text-accent"></i>
+                        <span
+                            class="absolute z-10 flex items-center justify-center w-4 h-4 text-xs rounded-full text-text-white -top-2 -right-2 bg-bg-secondary">{{ __('2') }}</span>
+                    </a>
+                    <a href="javaScript:void(0)" class="relative text-2xl openCartSidebar">
+                        <i data-lucide="shopping-basket"
+                            class="transition-all duration-300 ease-linear text-text-primary dark:text-text-white hover:text-text-accent dark:hover:text-text-accent"></i>
+                        <span
+                            class="absolute z-10 flex items-center justify-center w-4 h-4 text-xs rounded-full text-text-white -top-2 -right-2 bg-bg-secondary">{{ __('2') }}</span>
+                    </a>
+                    {{-- Cart Sidebar --}}
+                    @include('frontend.layouts.includes.cart_sidebar')
+
+                    <button class="text-2xl openSidebar lg:hidden" title="Open Sidebar">
+                        <i data-lucide="menu"
+                            class="transition-all duration-300 ease-linear text-text-primary dark:text-text-white hover:text-text-accent dark:hover:text-text-accent"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+       {{-- <header x-data="{ open: false }" class="relative"> --}}
+
+    <!-- Top border -->
+    <div class="w-full h-0.5 bg-gradient-light my-2 hidden lg:block"></div>
+
+    <!-- Desktop Menu -->
+    <div class="items-center justify-center hidden gap-5 pb-4 lg:flex">
+        <div class="flex items-center justify-center gap-5 pb-4">
+            <a href="{{ route('frontend.home') }}"
+                class="capitalize text-text-primary dark:text-text-white relative
+                after:content-[''] after:absolute after:left-0 after:top-full after:h-0.5 after:bg-bg-accent
+                hover:after:w-full after:transition-all after:duration-300
+                @if (isset($page_slug) && $page_slug == 'home') after:w-full @else after:w-0 @endif">
+                {{ __('Home') }}
+            </a>
+            <a href="{{ route('frontend.shop') }}"
+                class="capitalize text-text-primary dark:text-text-white relative
+                after:content-[''] after:absolute after:left-0 after:top-full after:h-0.5 after:bg-bg-accent
+                hover:after:w-full after:transition-all after:duration-300
+                @if (isset($page_slug) && $page_slug == 'shop') after:w-full @else after:w-0 @endif">
+                {{ __('Shop') }}
+            </a>
+            <a href="{{ route('frontend.store_location') }}"
+                class="capitalize text-text-primary dark:text-text-white relative
+                after:content-[''] after:absolute after:left-0 after:top-full after:h-0.5 after:bg-bg-accent
+                hover:after:w-full after:transition-all after:duration-300
+                @if (isset($page_slug) && $page_slug == 'store_location') after:w-full @else after:w-0 @endif">
+                {{ __('Store location') }}
+            </a>
+            <a href="#"
+                class="capitalize text-text-primary dark:text-text-white relative
+                after:content-[''] after:absolute after:left-0 after:top-full after:h-0.5 after:bg-bg-accent
+                hover:after:w-full after:transition-all after:duration-300
+                @if (isset($page_slug) && $page_slug == 'contact') after:w-full @else after:w-0 @endif">
+                {{ __('Contact') }}
+            </a>
+            <a href="{{ route('frontend.faq') }}"
+                class="capitalize text-text-primary dark:text-text-white relative
+                after:content-[''] after:absolute after:left-0 after:top-full after:h-0.5 after:bg-bg-accent
+                hover:after:w-full after:transition-all after:duration-300
+                @if (isset($page_slug) && $page_slug == 'faq') after:w-full @else after:w-0 @endif">
+                {{ __('Faq') }}
+            </a>
+        </div>
+    </div>
+
+   
+
+   
+</header>
+
+
+
+<script>
+    function toggleSearch() {
+        const form = document.getElementById('searchForm');
+        form.classList.toggle('opacity-0');
+        form.classList.toggle('pointer-events-none');
+        form.classList.toggle('scale-95');
+        form.classList.toggle('scale-100');
+        form.classList.toggle('opacity-100');
+    }
+</script>
